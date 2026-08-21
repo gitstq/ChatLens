@@ -1,0 +1,60 @@
+[
+  {
+    "id": "conv_demo_001",
+    "title": "Python 异步编程咨询",
+    "create_time": 1755667200,
+    "update_time": 1755670800,
+    "mapping": {
+      "msg_001": {
+        "message": {
+          "author": {"role": "user", "metadata": {}},
+          "content": {"content_type": "text", "parts": ["你好，能帮我解释一下 Python 中的 async/await 吗？我在写一个网络爬虫，想提升并发性能。"]},
+          "create_time": 1755667200
+        }
+      },
+      "msg_002": {
+        "message": {
+          "author": {"role": "assistant", "metadata": {"model_slug": "gpt-4o"}},
+          "content": {"content_type": "text", "parts": ["当然可以！async/await 是 Python 3.5+ 引入的异步编程语法。\n\n核心概念：\n1. **async def** 定义协程函数\n2. **await** 挂起当前协程，等待异步操作完成\n3. **asyncio.run()** 启动事件循环\n\n对于网络爬虫，推荐使用 aiohttp 替代 requests，可以大幅提升并发性能。下面是一个简单示例：\n\n```python\nimport asyncio\nimport aiohttp\n\nasync def fetch(session, url):\n    async with session.get(url) as response:\n        return await response.text()\n\nasync def main():\n    async with aiohttp.ClientSession() as session:\n        tasks = [fetch(session, f'https://example.com/page/{i}') for i in range(10)]\n        results = await asyncio.gather(*tasks)\n        print(f'获取了 {len(results)} 个页面')\n\nasyncio.run(main())\n```"]},
+          "create_time": 1755667500
+        }
+      },
+      "msg_003": {
+        "message": {
+          "author": {"role": "user", "metadata": {}},
+          "content": {"content_type": "text", "parts": ["非常感谢！那 asyncio.gather 和 as_completed 有什么区别呢？我需要按完成顺序处理结果。"]},
+          "create_time": 1755668000
+        }
+      },
+      "msg_004": {
+        "message": {
+          "author": {"role": "assistant", "metadata": {"model_slug": "gpt-4o"}},
+          "content": {"content_type": "text", "parts": ["好问题！两者的核心区别：\n\n**asyncio.gather()**\n- 同时运行所有协程\n- 按输入顺序返回结果列表\n- 全部完成后才返回\n- 支持 return_exceptions 参数\n\n**asyncio.as_completed()**\n- 返回一个迭代器\n- 按完成顺序逐个 yield 结果\n- 先完成的先处理，适合流式处理\n\n如果你需要按完成顺序处理，用 as_completed：\n\n```python\nfor coro in asyncio.as_completed(tasks):\n    result = await coro\n    process(result)  # 先完成的先处理\n```"]},
+          "create_time": 1755668500
+        }
+      }
+    }
+  },
+  {
+    "id": "conv_demo_002",
+    "title": "React Hooks 最佳实践",
+    "create_time": 1755753600,
+    "update_time": 1755757200,
+    "mapping": {
+      "msg_001": {
+        "message": {
+          "author": {"role": "user", "metadata": {}},
+          "content": {"content_type": "text", "parts": ["React 中 useEffect 的依赖数组应该怎么正确使用？经常遇到无限循环的问题。"]},
+          "create_time": 1755753600
+        }
+      },
+      "msg_002": {
+        "message": {
+          "author": {"role": "assistant", "metadata": {"model_slug": "gpt-4o"}},
+          "content": {"content_type": "text", "parts": ["useEffect 无限循环通常是因为依赖数组中的对象/函数每次渲染都创建新引用。\n\n解决方案：\n1. **useMemo** 缓存对象\n2. **useCallback** 缓存函数\n3. 将对象拆分为原始类型依赖\n4. 使用 useRef 存储可变值\n\n```jsx\n// ❌ 错误：data 每次都是新对象\nuseEffect(() => { fetchData(data); }, [data]);\n\n// ✅ 正确：拆分依赖\nuseEffect(() => { fetchData(id, name); }, [id, name]);\n```"]},
+          "create_time": 1755754200
+        }
+      }
+    }
+  }
+]
